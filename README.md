@@ -4,7 +4,11 @@
 
 ## What This Is
 
-FinSight is a backend API for tracking income and expenses, built for teams where different people need different levels of access. Admins manage financial records, analysts run reports and view dashboards, and viewers can only browse — all enforced through role-based access control. I built this to learn how production-grade FastAPI projects are structured: JWT auth, layered architecture, soft deletes, rate limiting, the whole stack.
+FinSight is a backend I built to learn how production FastAPI projects are 
+actually structured — JWT auth, layered architecture, role-based access, 
+soft deletes, rate limiting, the full stack. The use case is a finance 
+dashboard where different users get different access: admins manage records, 
+analysts run reports, viewers just browse.
 
 ## Features
 
@@ -180,3 +184,10 @@ finsight-backend/
 **Custom exception classes.** Rather than scattering `HTTPException` calls throughout the codebase, domain exceptions (`NotFoundException`, `ForbiddenException`, etc.) are raised in the service layer and caught by global handlers registered in `main.py`. This keeps the service layer HTTP-agnostic and makes error handling consistent.
 
 **In-memory SQLite for tests.** Tests use `sqlite://` with `StaticPool` instead of a real PostgreSQL instance. Every test gets a completely fresh database — no cleanup scripts, no test data bleeding between runs, no external dependencies.
+
+
+## If I Were to Continue
+
+A few things I'd add with more time: refresh tokens so sessions don't expire 
+mid-work, an audit log table tracking who changed what and when (important in 
+real finance systems), and a CI pipeline running the test suite on every push.
